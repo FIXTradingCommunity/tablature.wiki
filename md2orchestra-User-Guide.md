@@ -4,6 +4,8 @@ Orchestra is a FIX standard to exchange rules of engagement as actionable data. 
 
 The idea is this: *a user just edits a document that represents humanly readable rules of engagement*. Then a tool extracts information from the document and translates it into a machine-readable Orchestra file. This tool is called **md2orchestra**. It parses a text file in the markdown format and writes an Orchestra file containing message definitions and their elements.
 
+A reference Orchestra file (e.g. from a FIX Extension Pack) can be provided to allow the omission of tag numbers or names where applicable. The tool will automatically look up missing values and populate the resulting Orchestra file accordingly. If a field is referenced in a message definition, the tool will copy the field definition to the resulting Orchestra file even if the md2orchestra user did not type it in.
+
 ## About markdown
 
 Markdown is notation used in user forums, README files, and the like. The beauty of it is that a markdown file is completely humanly readable and writeable, unlike HTML or XML that use complex tag schemes. At the same time, markdown was designed to be renderable as a web page by tools.
@@ -46,8 +48,8 @@ Below each section heading, you may provide any number of paragraphs of explanat
 
 Fields are defined in a markdown table as shown below. The md2orchestra program matches these required column headers: Name, Tag, Type, and these optional headers: Scenario, Values, and Documentation. (Heading matching allows you to present the columns in any order that you wish. Column heading match is case insensitive.)
 
-* **Name** is the humanly readable name of a field (required)
-* **Tag** is the numeric ID of a FIX field (required)
+* **Name** is the humanly readable name of a field (required if tag is missing or no reference file is used)
+* **Tag** is the numeric ID of a FIX field (required if name is missing or no reference file is used)
 * **Type** is either a FIX datatype such as int or String, or the name of a codeset that enumerates the valid values of a field. (required)
 * **Scenario** is a use case name. For fields, different use cases of a field may link to different codesets. For example, PartyRole used in an ExecutionReport may have a richer set of values than is required in inbound orders. Scenario is not required; if not supplied, a default scenario is encoded in Orchestra.
 * **Values** column can provide a list of valid values. Each value must be in the format `code = name`. Whitespace separates the codes from each other. Alternatively, a codeset can be named and provided as a separate table (see below).
@@ -71,9 +73,9 @@ In this example, codesets are defined in two different ways. For field Side (54)
 
 The advantage of defining a codeset separately is that it can be reused by any number of fields. For example, SecurityIDSource and LegSecurityIDSource can point to the same set of possible values. Also, by explicitly defining a codeset, you can document each code and give more details, as opposed to the Values short cut in a fields table.
 
-Each codeset is introduced by providing a heading at level 2 or below. It must begin with the keyword "Codeset". The second word is interpreted as the name of the codeset. The must be unique within the resulting Orchestra file, and it is best if you stick to FIX standard names. Thereafter are a couple of optional keys. One is the datatype of the codeset, following keyword "type". In the example below, the datatype of the codes is "char", short for character. Type should exactly match a FIX datatype. If you do not provide the type, md2orchestra will assume "char" by default, but newer codesets in FIX are generally defined as "int", short for integer.
+Each codeset is introduced by providing a heading at level 2 or below. It must begin with the keyword "Codeset". The second word is interpreted as the name of the codeset. The name must be unique within the resulting Orchestra file, and it is best if you stick to FIX standard names (assuming your ROE is using FIX protocols). Thereafter are a couple of optional keys. One is the datatype of the codeset, following keyword "type". In the example below, the datatype of the codes is "char", short for character. Type should exactly match a FIX datatype. If you do not provide the type, md2orchestra will assume "char" by default, but newer codesets in FIX are generally defined as "int", short for integer.
 
-The last key of a codeset is "scenario", a use case name. This allows a distinction between sets of codes used in different message scenarios. In this example, the scenario is "inbound". Potentially, a different set of codes is used for side in outbound messages.
+The last key of a codeset is "scenario", a use case name. This allows a distinction between sets of codes used in different message scenarios. In this example, the scenario is "inbound". Potentially, a different set of codes is used for side in outbound messages. (In Orchestra, the default scenario name is "base". For simplicity, the tool does not require or output the default name.)
 
 Additional words may be included in the heading, so long as the required ones are present, and the keyword and name are the first two words. 
 
@@ -101,18 +103,18 @@ You define a component first by providing heading that starts with the keyword "
 
 Any number of paragraphs of documentation can follow the heading.
 
-Then create table as shown below that lists the members of the component. Members are fields, other components or repeating groups.
+Then create a table as shown below that lists the members of the component. Members may be fields, other components or repeating groups.
 
 The required column headings are **Name, Tag**, and **Presence**, and one optional column named **Values**.
 
 * Name is the humanly readable name of a member 
 * Tag is the numeric ID of a FIX field
 * Presence tells the disposition of the member within the component. Presence must be one of the following keywords:
-    * Required—the member must be present
-    * Optional—the member may be present
+    * Required—the member *must* be present
+    * Optional—the member *may* be present
     * Constant—the field always has a constant value
-    * Forbidden—the member must not be present
-    * Ignored—the member may be present, but it is not validated
+    * Forbidden—the member *must not* be present
+    * Ignored—the member *may* be present, but it is not validated
 * Scenario is the scenario name of a member. The member scenario may or may not be the same as the component scenario name. (Not shown in this example.)
 * Values is used for either a constant field (presence="constant") or as an implicit codeset. Codesets in a component table work the same as in a fields table, example shown above.
 
