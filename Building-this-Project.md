@@ -6,7 +6,7 @@ The project is built with Apache Maven version 3.0 or later, available from [Mav
 
 ## Building from Source
 
-Obtain source code by cloning GitHub project [FIXTradingCommunity / md2spec](https://github.com/FIXTradingCommunity/md2spec).
+Obtain source code by cloning GitHub project [FIXTradingCommunity / tablature](https://github.com/FIXTradingCommunity/tablature).
 
 Build all modules by issuing command `mvn install` or invoking Maven from your IDE.
 
