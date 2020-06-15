@@ -1,13 +1,13 @@
 ## Writing Rules of Engagement
 
 Here is how to write rules of engagement in markdown in a way that will be processed by **md2orchestra** to produce an Orchestra file. You may use a dedicated markdown editor or any plain text editor of your choice.
-Conventionally, markdown files are saved with ".md" extension.
 
-### ROE Overview
+### Document Overview
+
 You should write an overview of your rules of engagement starting with heading level 1, as designated by a single "#".
 The md2orchestra utility uses the top-level heading as the title of your Orchestra file, and it watches for the keyword "version" in the heading. If present, it will set the produced Orchestra file version to the word that follows the keyword, in this example "1.0".
 
-You may follow the heading with any number of paragraphs that describe the rules of engagement. Recall that markdown separates paragraphs with an extra linefeed. The description may also include markdown lists.
+You may follow the heading with any number of paragraphs that describe the rules of engagement. Recall that markdown separates paragraphs with an extra linefeed. 
 
 ```
 # Rules of Engagement version 1.0
@@ -15,11 +15,11 @@ You may follow the heading with any number of paragraphs that describe the rules
 Order messages and their elements.
 ```
 
-### Sections
+### Document Sections
 
 Sections of your rules of engagement are identified by a heading at level 2 or lower starting with one of the following keywords: **Fields, Component, Group, Message,** or **Codeset**. Matching is case insensitive, but the keyword must be the first word in the heading.
 
-Below each section heading, you may provide any number of paragraphs of explanation. The paragraphs may include markdown marks for emphasis, such as italic or bold. Markdown lists may also be included.
+Below each section heading, you may provide any number of paragraphs of explanation. The paragraphs may include markdown marks for emphasis, such as italic or bold. Markdown lists may also be included. Tablature treats lists the same as regular paragraphs. 
 
 ### Fields
 
@@ -69,7 +69,6 @@ Side of an order
 | Sell     | 2     |               |
 | Cross    | 8     | Cross (orders where counterparty is an exchange, valid for all messages *except* IOIs) |
 | Opposite | C     | "Opposite" (for use with multileg instruments) |
-
 ```
 
 ### Components and Repeating Groups
@@ -98,7 +97,6 @@ The required column headings are **Name, Tag**, and **Presence**, and one option
 For fields, either name or tag or both may be provided. For nested components and repeating groups, the name is required. See the Messages example below for how to nest components and groups.
 The presence keywords may be abbreviated, e.g. "req" for "required". If not declared, presence defaults to optional.
 
-```
 ## Component Instrument scenario inbound
 
 The `Instrument` component block contains all the fields commonly used to describe a security or instrument.
@@ -107,15 +105,14 @@ The `Instrument` component block contains all the fields commonly used to descri
 |------------------|----:|-----------|--------|
 | SecurityID       | 48  | required  |        |
 | SecurityIDSource | 22  | constant  | 8      |
-```
 
 A repeating group is defined the same way as a component, except that you use the keyword "Group", and you must include a NumInGroup field as the first member.
 
-```
 ## Group Parties scenario inbound
 
 The Parties component block is used to identify and convey information on the entities both central and peripheral to the financial transaction represented by the FIX message containing the `Parties` Block. 
 
+```
 | Name           | Tag | Presence  | Values |
 |----------------|----:|-----------|--------|
 | NoParties      | 453 |           |        | 
@@ -148,4 +145,21 @@ The new order message type is used by institutions wishing to electronically sub
 | MyUserDefined1 |     |          |          |
 | MyUserDefined2 | 6235|          |	     |
 | Parties        | g   |          | inbound  |
+```
+
+## Message responses (workflow)
+
+The workflow section tells the possible responses to a message type. In the Tablature style, it must have a heading at level 3 or lower starting with the keyword "Responses". You may add text after that keyword, but md2orchestra picks up the message identifiers from the higher level heading above that starts with the keyword "Message".
+
+The message responses are listed in a table like the one show below. The Name, Msgtype, and Scenario columns identify the response message. Name is required while Msgtype is optional and Scenario defaults to "base". The When column contains a Score DSL expression that determines when each response applies. When the expression evaluates to true, then that response message is sent. See the Orchestra documentation for the [Score syntax](https://github.com/FIXTradingCommunity/fix-orchestra-spec/blob/master/v1-0-DRAFT/orchestra_spec.md#score-dsl).
+
+```
+### Responses
+
+| Name                  | Msgtype | When                                                                                                                | Documentation                                                  | Scenario |
+|-----------------------|---------|---------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------|----------|
+| ExecutionReport       | 8       | $Market.SecMassStatGrp[SecurityID==in.SecurityID].SecurityTradingStatus != ^TradingHalt and $Market.Phase == "Open" |                                                                |          |
+| ExecutionReport       | 8       | $Market.Phase == "Closed"                                                                                           |                                                                | rejected |
+| BusinessMessageReject | j       | !exists $Market.SecMassStatGrp[SecurityID==in.SecurityID]"                                                          |                                                                |          |
+| ExecutionReport       | 8       | $Market.SecMassStatGrp[SecurityID==in.SecurityID].SecurityTradingStatus != ^TradingHalt and $Market.Phase == "Open" | One or more fills may occur; the first one may be synchronous. | traded   |
 ```
