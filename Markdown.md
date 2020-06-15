@@ -10,3 +10,5 @@ Mostly, a markdown document is just plain text, but recognizes some marks for en
 * Tables are drawn with bars "|" to separate columns and one row of hyphens to set off the column headers. (You don't need to line up columns precisely, unless you want to.)
 
 See this [cheat sheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet) for more.
+
+Conventionally, markdown files are saved with ".md" extension.
