@@ -1,26 +1,3 @@
-## Objective
-
-Orchestra is a FIX standard to exchange rules of engagement as actionable data. Its file format is controlled by an XML schema, and thus it is machine readable. Tools can use an Orchestra file automatically generate code, configurations, test cases, and so forth. However, business analysts would like to author a set of message definitions and workflows without getting involved in the intricacies of XML. FIX Trading Community is developing a set of tools for members, including an Orchestra editor called Orchid. However, users have requested an even easier process. 
-
-The idea is this: *a user just edits a document that represents humanly readable rules of engagement*. Then a tool extracts information from the document and translates it into a machine-readable Orchestra file. This tool is called **md2orchestra**. It parses a text file in the markdown format and writes an Orchestra file containing message definitions and their elements.
-
-A reference Orchestra file (e.g. from a FIX Extension Pack) can be provided to allow the omission of tag numbers or names where applicable. The tool will automatically look up missing values and populate the resulting Orchestra file accordingly. If a field is referenced in a message definition, the tool will copy the field definition to the resulting Orchestra file even if the md2orchestra user did not type it in.
-
-## About markdown
-
-Markdown is notation used in user forums, README files, and the like. The beauty of it is that a markdown file is completely humanly readable and writeable, unlike HTML or XML that use complex tag schemes. At the same time, markdown was designed to be renderable as a web page by tools.
-
-There are numerous markdown editors with web preview. But with a little experience, a dedicated markdown editor becomes unnecessary because the format is so simple that any plain text editor will do.
-
-Mostly, a markdown document is just plain text, but recognizes some marks for enrichment. There are only few features of markdown that you need to know in order to write rules of engagement and use md2orchestra:
-
-* Paragraphs are separated by an extra line break.
-* Headings begin with a hash mark "#" for each heading level.
-* Words can be emphasized as by typing `*italic*` for *italic* or `**bold**` for **bold**.
-* Tables are drawn with bars "|" to separate columns and one row of hyphens to set off the column headers. (You don't need to line up columns precisely, unless you want to.)
-
-See this [cheat sheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet) for more.
-
 ## Writing Rules of Engagement
 
 Here is how to write rules of engagement in markdown in a way that will be processed by **md2orchestra** to produce an Orchestra file. You may use a dedicated markdown editor or any plain text editor of your choice.
