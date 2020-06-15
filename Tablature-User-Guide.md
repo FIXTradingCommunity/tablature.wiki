@@ -101,10 +101,12 @@ The presence keywords may be abbreviated, e.g. "req" for "required". If not decl
 
 The `Instrument` component block contains all the fields commonly used to describe a security or instrument.
 
+```
 | Name             | Tag | Presence  | Values |
 |------------------|----:|-----------|--------|
 | SecurityID       | 48  | required  |        |
 | SecurityIDSource | 22  | constant  | 8      |
+```
 
 A repeating group is defined the same way as a component, except that you use the keyword "Group", and you must include a NumInGroup field as the first member.
 
