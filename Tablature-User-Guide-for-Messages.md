@@ -1,6 +1,8 @@
+# Tablature for Messages and Workflow
+
 ## Writing Rules of Engagement
 
-Here is how to write rules of engagement in markdown in a way that will be processed by **md2orchestra** to produce an Orchestra file. You may use a dedicated markdown editor or any plain text editor of your choice.
+Here is how to write rules of engagement in markdown in a way that will be processed by **md2orchestra** to produce an Orchestra file. 
 
 ### Document Overview
 
@@ -21,7 +23,7 @@ Sections of your rules of engagement are identified by a heading at level 2 or l
 
 Below each section heading, you may provide any number of paragraphs of explanation. The paragraphs may include markdown marks for emphasis, such as italic or bold. Markdown lists may also be included. Tablature treats lists the same as regular paragraphs. 
 
-### Fields
+## Fields
 
 Fields are defined in a markdown table as shown below. The md2orchestra program matches these required column headers: Name, Tag, Type, and these optional headers: Scenario, Values, and Documentation. (Heading matching allows you to present the columns in any order that you wish. Column heading match is case insensitive.)
 
@@ -46,7 +48,7 @@ It is not necessary to be fussy with alignment of markdown table columns but mak
 
 In this example, codesets are defined in two different ways. For field Side (54), the type of the field is given as "Sides", the name of a codeset defined elsewhere. On the other hand, OrdType (40) has its codeset defined implicitly by listing valid values in the Values column. The resulting structures in Orchestra will be the same format—a field definition with reference to a codeset definition.
 
-### Codeset
+## Codeset
 
 The advantage of defining a codeset separately is that it can be reused by any number of fields. For example, SecurityIDSource and LegSecurityIDSource can point to the same set of possible values. Also, by explicitly defining a codeset, you can document each code and give more details, as opposed to the Values short cut in a fields table.
 
@@ -71,7 +73,7 @@ Side of an order
 | Opposite | C     | "Opposite" (for use with multileg instruments) |
 ```
 
-### Components and Repeating Groups
+## Components and Repeating Groups
 
 A component block is a building block that may be reused in any number of message definitions. A component can contain fields, other components, and repeating groups.
 
@@ -97,11 +99,11 @@ The required column headings are **Name, Tag**, and **Presence**, and one option
 For fields, either name or tag or both may be provided. For nested components and repeating groups, the name is required. See the Messages example below for how to nest components and groups.
 The presence keywords may be abbreviated, e.g. "req" for "required". If not declared, presence defaults to optional.
 
+```
 ## Component Instrument scenario inbound
 
 The `Instrument` component block contains all the fields commonly used to describe a security or instrument.
 
-```
 | Name             | Tag | Presence  | Values |
 |------------------|----:|-----------|--------|
 | SecurityID       | 48  | required  |        |
@@ -110,11 +112,11 @@ The `Instrument` component block contains all the fields commonly used to descri
 
 A repeating group is defined the same way as a component, except that you use the keyword "Group", and you must include a NumInGroup field as the first member.
 
+```
 ## Group Parties scenario inbound
 
 The Parties component block is used to identify and convey information on the entities both central and peripheral to the financial transaction represented by the FIX message containing the `Parties` Block. 
 
-```
 | Name           | Tag | Presence  | Values |
 |----------------|----:|-----------|--------|
 | NoParties      | 453 |           |        | 
@@ -123,7 +125,7 @@ The Parties component block is used to identify and convey information on the en
 | PartyRole      |     | req       | 1=ExecutingFirm 2=BrokerOfCredit
 ```
 
-# Message
+## Message
 
 Message definitions are much like component definitions except that the heading begins with "Message".
 
@@ -165,3 +167,9 @@ The message responses are listed in a table like the one show below. The Name, M
 | BusinessMessageReject | j       | !exists $Market.SecMassStatGrp[SecurityID==in.SecurityID]"                                                          |                                                                |          |
 | ExecutionReport       | 8       | $Market.SecMassStatGrp[SecurityID==in.SecurityID].SecurityTradingStatus != ^TradingHalt and $Market.Phase == "Open" | One or more fills may occur; the first one may be synchronous. | traded   |
 ```
+
+## Tools for repository
+
+The tool **md2orchestra** parses a markdown document to generate an Orchestra repository file. A reference Orchestra file (e.g. from a FIX Extension Pack) can be provided to allow the omission of tag numbers or names where applicable. The tool will automatically look up missing values and populate the resulting Orchestra file accordingly. If a field is referenced in a message definition, the tool will copy the field definition to the resulting Orchestra file even if the md2orchestra user did not type it in.
+
+The reverse tool is called **orchestra2md**. It supports a roundtrip between text and Orchestra. It extracts information from an existing Orchestra file and writes it out as a markdown document. In fact, an easy way to start the cycle is to use a published Orchestra file representing the latest FIX standard and use orchestra2md to create an initial markdown file. Then delete material not needed for your rules and engagement--erasing is easier than typing from scratch. Then edit what changed, and use md2orchestra to create the first draft of your Orchestra file.
