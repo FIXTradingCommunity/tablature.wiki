@@ -11,10 +11,23 @@ The md2orchestra utility uses the top-level heading as the title of your Orchest
 
 You may follow the heading with any number of paragraphs that describe the rules of engagement. Recall that markdown separates paragraphs with an extra linefeed. 
 
+#### Media Description
+
+The description of the rules of engagement may be followed by a table of metadata terms to identify your document. It tells the what, when, and who issued the rules of engagement. The table has two columns, **Term** and **Value**. The terms are defined by and industry standard called [Dublin Core Terms](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/) for media identity. The core terms are: "contributor", "coverage", "creator", "date", "description", "format", "identifier", "language", "publisher", "relation", "rights", "source", "subject", and "type".
+
+Here's and example of a document overview with metadata:
+
 ```
 # Rules of Engagement version 1.0
 
 Order messages and their elements.
+
+| Term      | Value                                 |
+|-----------|---------------------------------------|
+| title     | Orchestra Example                     |
+| publisher | FIX Trading Community                 |
+| rights    | Copyright 2020, FIX Protocol, Limited |
+| date      | 2020-06-09T16:09:16.904-06:00         |
 ```
 
 ### Document Sections
