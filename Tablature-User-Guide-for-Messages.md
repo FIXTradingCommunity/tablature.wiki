@@ -151,6 +151,7 @@ The new order message type is used by institutions wishing to electronically sub
 
 | Name           | Tag | Presence | Scenario |
 |----------------|----:|----------|----------|
+| StandardHeader | c   | required |          |        
 | ClOrdID        | 11  | required |          |
 | Account        |     |          |          |
 | Instrument     | c   |          | inbound  |
