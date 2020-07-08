@@ -32,7 +32,7 @@ Order messages and their elements.
 
 ### Document Sections
 
-Sections of your rules of engagement are identified by a heading at level 2 or lower starting with one of the following keywords: **Fields, Component, Group, Message,** or **Codeset**. Matching is case insensitive, but the keyword must be the first word in the heading.
+Sections of your rules of engagement are identified by a heading at level 2 or lower starting with one of the following keywords: **Actor, Codeset, Component, Fields, Flow, Group, Message, StateMachine**, or **Variables**. Matching is case insensitive, but the keyword must be the first word in the heading.
 
 Below each section heading, you may provide any number of paragraphs of explanation. The paragraphs may include markdown marks for emphasis, such as italic or bold. Markdown lists may also be included. Tablature treats lists the same as regular paragraphs. 
 
@@ -94,6 +94,8 @@ You define a component first by providing heading that starts with the keyword "
 
 Any number of paragraphs of documentation can follow the heading.
 
+### Component members
+
 Then create a table as shown below that lists the members of the component. Members may be fields, other components or repeating groups.
 
 The required column headings are **Name, Tag**, and **Presence**, and one optional column named **Values**.
@@ -138,14 +140,103 @@ The Parties component block is used to identify and convey information on the en
 | PartyRole      |     | req       | 1=ExecutingFirm 2=BrokerOfCredit
 ```
 
-## Message
+## Actor
 
-Message definitions are much like component definitions except that the heading begins with "Message".
+An actor is participant in a service. An actor may send or receive messages or do both. Each stream of messages is called a [flow](#Flow).
 
-To include a component block in a message, list the component by name and put "component" in the Tag column. The keyword may be shortened to "comp" or even "c". Similarly, a group may be included by putting "group" or shortened form into the Tag column.
+The heading for actor starts with the keyword "Actor" and is just followed by a name.
+
+An actor may have state variables. They keep the state of a service independent of messages that are sent back and forth. State variables follow a heading with the keyword "Variables", and are presented in the same format as the members of a component.
+
+Actor example with state variables. In this example, the actor has a trade date and trading status of various instruments.
 
 ```
-## Message NewOrderSingle
+## Actor Market
+
+### Variables
+
+| Name                      | Tag   | Presence |
+|---------------------------|-------|----------|
+| TradeDate                 | 75    | required |
+| SecurityMassTradingStatus | 1679  | required |
+| SecMassStatGrp            | group | required |
+```
+
+## State Machine
+
+An actor may also have one or more state machines. A state machine captures a finite number of possible states of a business entity, e.g. market phases or order status. An entity can transition from one state to another, but generally only certain transtions are allowed. For example, an order cannot change from Canceled state back to PendingNew. Canceled is a final state of an order; once dead it cannot be brought back to life. So valid transitions are enumerated explicitly along with all possible states.
+
+A state machine is introduced by a heading with the keyword "StateMachine" followed by a name.
+
+The required column headings in a state transtion table are **State, Transition**, and **Target**, while **Documentation** is optional. For each transition, State is current state before the transtion, and Target is new state after the transtion. The intial state of an entity should be listed first.
+
+Example of a state machine:
+
+```
+### StateMachine MarketPhase
+
+Phases of the market as a state machine
+
+| State    | Transition | Target   | Documentation                             |
+|----------|------------|----------|-------------------------------------------|
+| Closed   | Reopening  | Preopen  |                                           |
+| Halted   | Resumed    | Preopen  | Authorities resume a market after a halt. |
+| Open     | Halting    | Halted   |                                           |
+| Open     | Closing    | Preclose |                                           |
+| Preopen  | Opened     | Open     |                                           |
+| Preclose | Closed     | Closed   |                                           |
+```
+
+## Flow
+
+A flow is a unidirectional stream of messages between [actors](#actor). A message type belongs to a flow. There is no limit to the number of flows in a service. 
+
+A flow has name but no other identifiers in its header. Below the header is a small table giving the source and destination of the flow. The source and destination must match a defined actor name.
+
+Example with two flows:
+
+```
+## Flow OrderEntry
+
+| Source  | Destination |
+|---------|-------------|
+| BuySide | Market      |
+
+## Flow Executions
+
+| Source | Destination |
+|--------|-------------|
+| Market | BuySide     |
+```
+
+## Message
+
+A message is a complete data unit that is sent on a flow from one actor to another.
+
+### Message heading
+
+All possible message identifiers that may appear in a heading:
+
+| Word       | Contents  |
+|------------|-----------|
+| "Message"  | "Message" keyword and name are required and must be at the beginning of the heading. |
+| (name)     | Required, message name                           |
+| "type"     | Optional                                         |
+| (MsgType)  | Follows "type" if present, value of MsgType (35) |
+| "scenario" | Optional                                         |
+| (scenario) | Follows "scenario" if present, scenario name defaults to "base" otherwise |
+| "flow"     | Optional                                         |
+| (flow)     | Follows "flow" if present, [flow](#Flow) on which this message is sent |
+| (id)       | Message numeric ID in parentheses                |
+
+### Message structure
+
+Members of a message are formatted in a table in similar fashion to a component. To include a component block in a message, list the component by name and put "component" in the Tag column. The keyword may be shortened to "comp" or even "c". Similarly, a group may be included by putting "group" or shortened form into the Tag column.
+
+Message heading and structure example:
+
+```
+## Message NewOrderSingle type D flow OrderEntry (14)
 
 The new order message type is used by institutions wishing to electronically submit securities and forex orders to a broker for execution.
 
