@@ -1,3 +1,4 @@
+## Markdown Overview
 Markdown is notation used in user forums, README files, and the like. The beauty of it is that a markdown file is completely humanly readable and writeable, unlike HTML or XML that use complex tag schemes. At the same time, markdown was designed to be renderable as a web page by tools.
 
 There are numerous markdown editors with web preview. But with a little experience, a dedicated markdown editor becomes unnecessary because the format is so simple that any plain text editor will do.
@@ -12,3 +13,54 @@ Mostly, a markdown document is just plain text, but recognizes some marks for en
 See this [cheat sheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet) for more.
 
 Conventionally, markdown files are saved with ".md" extension.
+
+## Interpretation in Tablature
+
+Not every markdown feature is distinguished or processed in Tablature. Here is its specific interpretation:
+
+### Blocks
+
+A markdown document is constructed of blocks. Each block is one of the following:
+* Heading
+* Paragraph, List, or Blockquote--Tablature parses these block types but treats them the same.
+* Table
+
+### Heading
+
+An ATX-style (forerunner of markdown, apparently) heading begins with one or more hashes `#` (unescaped--see below), optionally followed by a single space, followed by heading text that is delimited by a newline. The number of hashes indicates the heading level.
+
+### Paragraph
+
+A paragraph is text separated by an extra newline. The intial character of a paragraph cannot be an unescaped `#`, `>`, or `|` since those characters begin a heading, blockquote, and table column respectively.
+
+### List
+
+A block of text delimited by an extra newline in which each line begins with one of these characters:
+* One of `-`, `+`, or `*` interpreted as a bullet.
+* One or more digits followed by a period `.` and a space for a numbered list item.
+
+### Blockquote
+
+A block of text delimited by an extra newline in which each line begins with `>` greater-than character, optionally followed by one space.
+
+### Table
+
+A table consists of three parts: a table heading row, a delimiter row, and any number of data rows. In all rows, table columns are delimited by a pipe `|` character. A pipe character following the rightmost column is optional. It is not necessary to line up the columns, although that makes it more humanly readable.
+
+#### Table Column Headings
+
+Each column in the first row contains text used as the heading for that column. As for other rows, each column is separated by a pipe character. Within a column, the text may have leading and trailing spaces.
+
+For simplicity, markdown tables do not support headings that span columns.
+
+#### Table Delimiter Row
+
+Each column in the delimiter row is filled with one or more hypen characters. It may optionally be preceded by one colon `:` and may be followed by one colon. A column delimiter of `|:-` is aligned left, `|-:` is aligned right, and `|:-:` is centered. Alignment is purely for rendering and makes no difference within Tablature.
+
+#### Table Data
+
+Each cell in a data row is delimited by a pipe `|` character. A trailing pipe on the rightmost column is optional. The text may have leading or trailing spaces which are stripped off by Tablature.
+
+### Escaped Characters
+
+Any punctionation character may be preceded by a backslash `\` character to indicate that it should be treated as a literal rather than a special character. Such a character is said to be escaped. For exampled, an escaped pipe character is treated literally, *not* as a table column delimiter while an unescaped pipe is such a delimiter rather than the literal symbol. The sequence `\\` is interpreted as a literal backslash.
