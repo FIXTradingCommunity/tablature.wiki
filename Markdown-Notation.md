@@ -31,7 +31,7 @@ An ATX-style (forerunner of markdown, apparently) heading begins with one or mor
 
 ### Paragraph
 
-A paragraph is text separated by an extra newline. The intial character of a paragraph cannot be an unescaped `#`, `>`, or `|` since those characters begin a heading, blockquote, and table column respectively.
+A paragraph is text separated by an extra newline. The intial character of a paragraph cannot be an unescaped `#`, `>`, or `|` since those characters begin a heading, blockquote, and table column respectively. Paragraph text may include inline marks for italic, bold, and so forth.
 
 ### List
 
@@ -49,18 +49,35 @@ A table consists of three parts: a table heading row, a delimiter row, and any n
 
 #### Table Column Headings
 
-Each column in the first row contains text used as the heading for that column. As for other rows, each column is separated by a pipe character. Within a column, the text may have leading and trailing spaces.
+Each column in the first row contains text used as the heading for that column. As for other rows, each column is separated by a pipe character. Within a column, the text may have leading and trailing spaces which are stripped off by Tablature.
 
 For simplicity, markdown tables do not support headings that span columns.
 
 #### Table Delimiter Row
 
-Each column in the delimiter row is filled with one or more hypen characters. It may optionally be preceded by one colon `:` and may be followed by one colon. A column delimiter of `|:-` is aligned left, `|-:` is aligned right, and `|:-:` is centered. Alignment is purely for rendering and makes no difference within Tablature.
-
+Each column in the delimiter row is filled with one or more hypen characters. It may optionally be preceded by one colon `:` and may be followed by one colon. A column delimiter of `|:-` is aligned left, `|-:` is aligned right, and `|:-:` is centered. Alignment is purely for rendering and makes no difference in how Tablature handles data.
+i
 #### Table Data
 
 Each cell in a data row is delimited by a pipe `|` character. A trailing pipe on the rightmost column is optional. The text may have leading or trailing spaces which are stripped off by Tablature.
 
 ### Escaped Characters
 
-Any punctionation character may be preceded by a backslash `\` character to indicate that it should be treated as a literal rather than a special character. Such a character is said to be escaped. For exampled, an escaped pipe character is treated literally, *not* as a table column delimiter while an unescaped pipe is such a delimiter rather than the literal symbol. The sequence `\\` is interpreted as a literal backslash.
+Any punctionation character may be preceded by a backslash `\` character to indicate that it should be treated as a literal rather than a special character. Such a character is said to be escaped. For exampled, an escaped pipe character is treated as a literal symbol, *not* as a table column delimiter. Without a backslash, the character is said to be unescaped and may have a special meaning in markdown. The sequence `\\` is interpreted as a literal backslash.
+
+### Literals
+
+Text embedded within a pair of backticks \` is considered literal and does not need escape characters.
+
+### Unimplemented Features
+
+The following leaf blocks of markdown are not implemented in Tablature:
+
+* Thematic breaks
+* Setext headings (uses hyphen row instead of #)
+* Fenced code blocks
+* Indented code blocks
+* HTML blocks
+
+Inline features of markdown are generally passed through without special handling.
+
