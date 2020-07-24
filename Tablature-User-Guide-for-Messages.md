@@ -41,11 +41,14 @@ Below each section heading, you may provide any number of paragraphs of explanat
 Fields are defined in a markdown table as shown below. The md2orchestra program matches these required column headers: Name, Tag, Type, and these optional headers: Scenario, Values, and Documentation. (Heading matching allows you to present the columns in any order that you wish. Column heading match is case insensitive.)
 
 * **Name** is the humanly readable name of a field (required if tag is missing or no reference file is used)
-* **Tag** is the numeric ID of a FIX field (required if name is missing or no reference file is used)
+* **Tag** or **ID** is the numeric ID of a FIX field (required if name is missing or no reference file is used)
 * **Type** is either a FIX datatype such as int or String, or the name of a codeset that enumerates the valid values of a field. (required)
-* **Scenario** is a use case name. For fields, different use cases of a field may link to different codesets. For example, PartyRole used in an ExecutionReport may have a richer set of values than is required in inbound orders. Scenario is not required; if not supplied, a default scenario is encoded in Orchestra.
+* **Scenario** is a use case name. For fields, different use cases of a field may link to different codesets. For example, PartyRole used in an ExecutionReport may have a richer set of values than is required in inbound orders. Scenario is not required; if not supplied, a default scenario "base" is encoded in Orchestra.
 * **Values** column can provide a list of valid values. Each value must be in the format `code = name`. Whitespace separates the codes from each other. Alternatively, a codeset can be named and provided as a separate table (see below).
-* **Documentation** for a field will be embedded in the resulting Orchestra file.
+* **Encoding** optionally tells the character encoding of character or string fields.
+* **ImplMinLength, ImplMaxLength**, or **implLength** set the limits of string fields.
+
+**Documentation** for a field will be embedded in the resulting Orchestra file. See [Documentation](#documentation) below for details.
 
 It is not necessary to be fussy with alignment of markdown table columns but makes it more humanly readable if it is close to alignment. The rightmost "|" bar character in each row is not required; a line break will suffice.
 
@@ -272,6 +275,11 @@ The message responses are listed in a table like the one show below. The Name, M
 | BusinessMessageReject | j       | !exists $Market.SecMassStatGrp[SecurityID==in.SecurityID]"                                                          |                                                                |          |
 | ExecutionReport       | 8       | $Market.SecMassStatGrp[SecurityID==in.SecurityID].SecurityTradingStatus != ^TradingHalt and $Market.Phase == "Open" | One or more fills may occur; the first one may be synchronous. | traded   |
 ```
+
+## Documentation
+
+Most tables support documentation of an element. Table headings may be **Synopsis, Elaboration, Example**, or **Display** to set an Orchestra documentation element with the corresponding `purpose` attribute, or simply **Documentation** to be set without a specific purpose value.
+
 
 ## Tools for repository
 
