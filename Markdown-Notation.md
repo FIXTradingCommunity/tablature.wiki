@@ -29,6 +29,8 @@ A markdown document is constructed of blocks. Each block is one of the following
 
 An ATX-style (forerunner of markdown, apparently) heading begins with one or more hashes `#` (unescaped--see below), optionally followed by a single space, followed by heading text that is delimited by a newline. The number of hashes indicates the heading level.
 
+Tablature tokenizes headings to discover key words. Normally, tokens are simply separated by whitespace. However, names can be written with internal spaces if they are surrounded by double quotes.
+
 ### Paragraph
 
 A paragraph is text separated by an extra newline. The intial character of a paragraph cannot be an unescaped `#`, `>`, or `|` since those characters begin a heading, blockquote, and table column respectively. Paragraph text may include inline marks for italic, bold, and so forth.
